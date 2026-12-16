@@ -19,11 +19,11 @@
 ### 📥 Unduhan (tab Releases)
 | File | Fungsi |
 |---|---|
-| `AnyKernel3-X669C-4.19.325-KSUN-b85.zip` | **Flash utama**: installer AK3 via OrangeFox/TWRP (banner + device check + slot A/B aman) |
-| `boot_X669C_4.19.325_b85.img` | Boot image untuk fastboot flash ke slot aktif |
-| `boot_X669C_KSUNext_b85_OrangeFox.img` | Kombinasi: kernel ini + ramdisk OrangeFox R12.0 (flash ke partisi recovery) |
-| `boot_X669C_KSUNext_b85_TWRP.img` | Kombinasi: kernel ini + ramdisk TWRP 12.1 (flash ke partisi recovery) |
-| `x669c-4.19.325.config` | Config kernel persis build ini |
+| `AnyKernel3-X669C-KernelSU-Next.zip` | **Flash utama**: installer AK3 via OrangeFox/TWRP (banner + device check + slot A/B aman) |
+| `boot-X669C-KernelSU-Next.img` | Boot image untuk fastboot flash ke slot aktif |
+| `boot-X669C-KernelSU-Next-OrangeFox.img` | Kombinasi: kernel ini + ramdisk OrangeFox R12.0 (flash ke partisi recovery) |
+| `boot-X669C-KernelSU-Next-TWRP.img` | Kombinasi: kernel ini + ramdisk TWRP 12.1 (flash ke partisi recovery) |
+| `X669C-KernelSU-Next.config` | Config kernel persis build ini |
 
 ### 📱 Manager yang cocok
 Kernel ini butuh **KernelSU-Next Manager** dengan versi yang cocok (driver versi 3.x, uapi 6):
@@ -45,7 +45,7 @@ Pilih file `KernelSU_Next_<versi>_release.apk` untuk arm64-v8a.
 1. Download ZIP AK3 dari tab Releases, taruh di HP.
 2. Boot ke OrangeFox/TWRP, install ZIP tersebut. Installer akan mencetak slot aktif dan menolak bila target partisi tidak cocok.
 3. Reboot System, lalu buka KernelSU-Next Manager — status harus **Working**.
-Alternatif: `fastboot flash boot_a boot_X669C_4.19.325_b85.img` (sesuaikan slot aktif `_a`/`_b`).
+Alternatif: `fastboot flash boot_a boot-X669C-KernelSU-Next.img` (sesuaikan slot aktif `_a`/`_b`).
 
 ### 🐞 Lapor bug
 Buka **Issues** di repo ini. Sertakan: fingerprint firmware, versi Manager, langkah reproduksi, dan bugreport/dmesg bila bisa.
@@ -70,11 +70,11 @@ Buka **Issues** di repo ini. Sertakan: fingerprint firmware, versi Manager, lang
 ### 📥 Downloads (Releases tab)
 | File | Purpose |
 |---|---|
-| `AnyKernel3-X669C-4.19.325-KSUN-b85.zip` | **Main flash**: AK3 installer via OrangeFox/TWRP (banner + device check + safe A/B slot handling) |
-| `boot_X669C_4.19.325_b85.img` | Boot image for fastboot flashing to the active slot |
-| `boot_X669C_KSUNext_b85_OrangeFox.img` | Combo: this kernel + OrangeFox R12.0 ramdisk (flash to recovery partition) |
-| `boot_X669C_KSUNext_b85_TWRP.img` | Combo: this kernel + TWRP 12.1 ramdisk (flash to recovery partition) |
-| `x669c-4.19.325.config` | Exact kernel config of this build |
+| `AnyKernel3-X669C-KernelSU-Next.zip` | **Main flash**: AK3 installer via OrangeFox/TWRP (banner + device check + safe A/B slot handling) |
+| `boot-X669C-KernelSU-Next.img` | Boot image for fastboot flashing to the active slot |
+| `boot-X669C-KernelSU-Next-OrangeFox.img` | Combo: this kernel + OrangeFox R12.0 ramdisk (flash to recovery partition) |
+| `boot-X669C-KernelSU-Next-TWRP.img` | Combo: this kernel + TWRP 12.1 ramdisk (flash to recovery partition) |
+| `X669C-KernelSU-Next.config` | Exact kernel config of this build |
 
 ### 📱 Matching Manager
 This kernel needs the matching **KernelSU-Next Manager** (driver version 3.x, uapi 6):
@@ -96,7 +96,7 @@ Pick the `KernelSU_Next_<version>_release.apk` for arm64-v8a.
 1. Download the AK3 ZIP from the Releases tab and put it on the phone.
 2. Boot into OrangeFox/TWRP and install the ZIP. The installer prints the active slot and refuses mismatched targets.
 3. Reboot to System, then open KernelSU-Next Manager — status must show **Working**.
-Alternative: `fastboot flash boot_a boot_X669C_4.19.325_b85.img` (adjust to your active slot `_a`/`_b`).
+Alternative: `fastboot flash boot_a boot-X669C-KernelSU-Next.img` (adjust to your active slot `_a`/`_b`).
 
 ### 🐞 Bug reports
 Open an **Issue** in this repo. Include: firmware fingerprint, Manager version, reproduction steps, and a bugreport/dmesg if possible.
@@ -105,6 +105,9 @@ Open an **Issue** in this repo. Include: firmware fingerprint, Manager version, 
 - Kernel base: `anoraktrend/android_kernel_tcl_boratf` donor, branch `lineage-24.0`
 - Root driver: [KernelSU-Next](https://github.com/KernelSU-Next/KernelSU-Next)
 - All X669C hardware patches + build system: repo `InnovaTexProject/kernel-x669c-4.19`
+
+### 📝 Changelog
+- **v4.19.325-b85**: regresi b82 dicabut semua; patch AOSP (DT2W + banner) dipertahankan; `SELINUX_DEVELOP=y`; `MODVERSIONS=y`; terverifikasi kamera/screenshot normal di ROM stok.
 
 ---
 
